@@ -16,9 +16,12 @@ Config lives at `~/.claude/repo-notes.json`:
   "root": "/absolute/path/to/notes-repo",
   "repos": {
     "/absolute/path/to/some/repo": "custom-subdir-name"
-  }
+  },
+  "reminder": false
 }
 ```
+
+`reminder` is optional and read by the plugin's Stop hook, not by this skill: `false` disables the end-of-session save reminder. Leave it out to keep the reminder on.
 
 - No config file → ask the user where the notes root should live (suggest a sibling of their repos directory, e.g. `~/Documents/Repos/repo-notes`), create the directory, write the config, and `git init` the root if it is not already a git repo.
 - Subdir name for the current repo: check the `repos` overrides map first; otherwise derive `<org>__<repo>` from the git remote URL; if there is no remote, use the repo directory name. Record the mapping in `repos` only when it differs from the derived default.
