@@ -21,6 +21,29 @@ notes-root/
 
 A config at `~/.claude/repo-notes.json` points at the notes root and maps repos to subdirectories. The skill creates it on first use.
 
+## Install
+
+This repo is its own plugin marketplace. In Claude Code:
+
+```
+/plugin marketplace add CalciumG/claude-repo-notes
+/plugin install repo-notes@repo-notes
+```
+
+Or copy the skill directly — works, but you get no updates and no save reminder (hooks only ship with the plugin):
+
+```sh
+cp -r skills/repo-notes ~/.claude/skills/repo-notes
+```
+
+### Updates
+
+No version pin — every pushed commit is a new version. Pick up the latest with `/plugin marketplace update repo-notes`, or turn on auto-update once: `/plugin` → Marketplaces → repo-notes → Enable auto-update. Claude Code then refreshes in the background and reloads the plugin when new commits land.
+
+## First run
+
+`cd` into any repo and run `/repo-notes init`. It asks where your notes root should live (one git repo holding notes for all your repos), then does a bounded first-pass scan of the codebase to draft the architecture docs and summary. Expect a starting point, not an audit — the docs sharpen as you `save` real sessions.
+
 ## Commands
 
 Run from inside any code repo:
@@ -33,11 +56,17 @@ Run from inside any code repo:
 | `/repo-notes archive <path>` | Move a doc or workstream to the archive, date-suffixed |
 | `/repo-notes status` | Staleness report from frontmatter only — no doc bodies loaded |
 
-You don't have to use the slash command. Plain language works too — "load my repo notes", "save this session to my notes", "update my repo docs" — Claude matches it to the right command. The slash form is just deterministic: it always fires, whereas phrasing relies on Claude recognising the intent. Either way, nothing runs unless you ask.
+You don't have to use the slash command. Plain language works too — "load my repo notes", "save this session to my notes", "update my repo docs" — Claude matches it to the right command. The slash form is deterministic: it always fires, whereas phrasing relies on Claude recognising the intent. Either way, nothing runs unless you ask.
 
-## First run
+## How I use it
 
-`cd` into any repo and run `/repo-notes init`. It asks where your notes root should live (one git repo holding notes for all your repos), then does a bounded first-pass scan of the codebase to draft the architecture docs and summary. Expect a starting point, not an audit — the docs sharpen as you `save` real sessions.
+At the start of a piece of work, if I've touched the area before, I load the notes first. Then I give Claude the ticket, or describe what I'm after in my own words, on top of that context. It replaces the slow "go read the codebase and work out how this hangs together" step at the top of every session. Claude still verifies against the code, but it starts from a map instead of a blank page.
+
+While I'm working I don't touch the notes at all. The rhythm is: raise a PR, be happy with it, then save. Each save updates the workstream docs, and I take a quick look over the files to see what's still earning its place.
+
+I archive slowly, on purpose. A feature might stretch over ten hours across days, and even once it ships I want the references close by for a while. Workstreams go to the archive when I stop reaching for them, not the moment they merge.
+
+The payoff comes later. When someone asks how something works months on, or I want to remind myself of the key aspects, the answer is one load away: read the doc, or ask Claude to summarise from it.
 
 ## Save reminder
 
@@ -55,28 +84,3 @@ To turn it off, add `"reminder": false` to `~/.claude/repo-notes.json`.
 - Hard length caps (summary ≤60 lines, implementation ≤150) enforced on save; overflow is archived, not deleted.
 - Every doc carries an `updated:` date; anything older than 90 days is flagged stale and verified against the code before being trusted.
 - The archive is stale-until-verified and never browsed for context.
-
-## Install
-
-This repo is its own plugin marketplace. In Claude Code:
-
-```
-/plugin marketplace add CalciumG/claude-repo-notes
-/plugin install repo-notes@repo-notes
-```
-
-Or copy the skill directly (works, but you won't receive updates):
-
-```sh
-cp -r skills/repo-notes ~/.claude/skills/repo-notes
-```
-
-## Updates
-
-No version pin — every pushed commit is a new version. To pick up the latest:
-
-```
-/plugin marketplace update repo-notes
-```
-
-Or turn on auto-update once: `/plugin` → Marketplaces → repo-notes → Enable auto-update. Claude Code then refreshes in the background and reloads the plugin when new commits land.
