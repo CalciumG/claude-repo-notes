@@ -1,0 +1,7 @@
+{
+  "name": "repo-notes",
+  "description": "On-command external memory for repos: curated summaries, architecture docs, and workstream notes kept in a separate local notes repo.",
+  "author": {
+    "name": "Callum Gordon"
+  }
+}

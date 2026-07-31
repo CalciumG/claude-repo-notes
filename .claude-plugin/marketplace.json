@@ -1,0 +1,13 @@
+{
+  "name": "repo-notes",
+  "owner": {
+    "name": "Callum Gordon"
+  },
+  "plugins": [
+    {
+      "name": "repo-notes",
+      "source": "./",
+      "description": "On-command external memory for repos: curated summaries, architecture docs, and workstream notes kept in a separate local notes repo."
+    }
+  ]
+}
